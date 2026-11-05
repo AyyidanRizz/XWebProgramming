@@ -1,0 +1,164 @@
+* { box-sizing: border-box; }
+body {
+	margin: 0;
+	background: #fff;
+	color: #252525;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 8px;
+}
+.page {
+	width: 418px;
+	max-width: calc(100% - 24px);
+	margin: 0 auto;
+}
+.topbar {
+	height: 39px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	border-bottom: 2px solid #39b9ee;
+}
+.brand {
+	display: flex;
+	align-items: center;
+	white-space: nowrap;
+}
+.logo {
+	display: block;
+	width: 120px;
+	height: auto;
+}
+.nav {
+	align-items: center;
+	padding-top: 8px;
+	color: #444;
+	font-size: 8px;
+	white-space: nowrap;
+}
+.nav a { color: inherit; text-decoration: none; }
+.nav .bookmark { color: #ef4747; }
+.nav .bookmark[aria-pressed="true"] { color: #159447; font-weight: 700; }
+.hero {
+	display: block;
+	width: 100%;
+	height: 194px;
+	object-fit: cover;
+	object-position: center;
+	background: #282828;
+}
+.hero-wrap { margin-top: 3px; }
+h2 {
+	margin: 10px 0 8px;
+	font-size: 12px;
+	line-height: 1.2;
+}
+.section-rule {
+	height: 2px;
+	background: #48bbed;
+	margin-bottom: 4px;
+}
+.movie-strip {
+	display: grid;
+	grid-template-columns: repeat(10, 1fr);
+	gap: 3px;
+	height: 57px;
+	overflow: hidden;
+}
+.movie-strip img {
+	width: 100%;
+	height: 57px;
+	object-fit: cover;
+	border: 1px solid #888;
+}
+.intro-title { margin: 11px 0 8px; }
+.feature {
+	display: flex;
+	gap: 7px;
+	border-top: 1px solid #ddd;
+	border-bottom: 2px solid #4dbbea;
+	min-height: 135px;
+	padding: 3px 0 4px;
+}
+.feature-copy { min-width: 0; flex: 1; line-height: 1.25; }
+.movie-title {
+	margin: 1px 0 6px;
+	color: #ed3f3f;
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 8px;
+	line-height: 1.35;
+}
+.movie-title a { color: #ed3f3f; }
+.meta { margin: 0 0 2px; }
+.meta b { font-weight: 400; }
+.tags a { color: #304dce; text-decoration: underline; }
+.orange { color: #ef522e; }
+.synopsis { margin: 3px 0 0; }
+.feature-poster {
+	flex: 0 0 112px;
+	width: 112px;
+	height: 130px;
+	object-fit: cover;
+	object-position: center;
+}
+.reviews-head {
+	height: 24px;
+	display: flex;
+	align-items: center;
+	padding-left: 3px;
+	border-bottom: 1px solid #eee;
+}
+.comment-label { display: block; width: 144px; height: 20px; object-fit: contain; object-position: left center; }
+.review {
+	min-height: 58px;
+	display: flex;
+	gap: 7px;
+	align-items: flex-start;
+	padding: 8px 4px 6px;
+	border-bottom: 1px solid #ddd;
+}
+.avatar {
+	width: 28px;
+	height: 28px;
+	flex: 0 0 28px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 1px solid #ddd;
+}
+.review-body { flex: 1; min-width: 0; line-height: 1.25; }
+.review-top { display: flex; align-items: baseline; gap: 8px; margin: 1px 0 5px; }
+.username { color: #ed5529; font-size: 8px; }
+.date { color: #999; font-size: 7px; }
+.review p { margin: 0 0 4px; }
+.source { color: #ed5529; font-size: 7px; }
+footer {
+	padding: 8px 5px 4px;
+	text-align: center;
+	line-height: 1.45;
+	color: #555;
+	font-size: 8px;
+}
+.footer-links { margin-bottom: 6px; color: #263fcb; }
+.footer-links a { color: #263fcb; text-decoration: none; }
+.disclaimer { color: #e84a4a; }
+@media (max-width: 420px) {
+	.page { max-width: calc(100% - 24px); }
+	.topbar { height: auto; min-height: 39px; flex-wrap: wrap; padding: 4px 0; row-gap: 2px; }
+	.nav { padding-top: 2px; white-space: normal; text-align: right; font-size: 8px; line-height: 1.5; }
+	.logo { width: min(120px, 38vw); }
+	.hero { height: auto; aspect-ratio: 2.15 / 1; }
+	.movie-strip { grid-template-columns: repeat(10, minmax(36px, 1fr)); overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+	.movie-strip img { height: 57px; }
+	.feature { align-items: flex-start; }
+	.feature-poster { flex: 0 0 27%; width: 27%; height: auto; aspect-ratio: 0.86 / 1; }
+	.review-top { flex-wrap: wrap; gap: 2px 8px; }
+	.footer-links { line-height: 1.8; }
+}
+@media (max-width: 360px) {
+	.topbar { justify-content: center; }
+	.brand { width: 100%; justify-content: center; }
+	.logo { width: 120px; }
+	.nav { width: 100%; text-align: center; }
+	.feature { gap: 5px; }
+	.feature-poster { flex-basis: 29%; width: 29%; }
+	footer { padding-right: 2px; padding-left: 2px; }
+}

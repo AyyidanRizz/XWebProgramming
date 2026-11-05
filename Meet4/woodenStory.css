@@ -1,0 +1,129 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: white;
+    font-family: "Times New Roman", serif;
+    color: #555555;
+}
+.header {
+    width: 980px;
+    margin: 0 auto;
+    text-align: center;
+    background-color: #555555;
+    padding: 15px 0;
+}
+.header img {
+    width: 500px;
+    height: auto;
+}
+.banner {
+    width: 980px;
+    margin: 0 auto;
+    text-align: left;
+}
+.banner p {
+    margin: 7px 0;
+    font-size: 14px;
+    color: #444444;
+}
+.banner img {
+    width: 980px;
+    height: auto;
+    display: block;
+}
+.introduction {
+    width: 980px;
+    margin: 0 auto;
+    text-align: center;
+}
+.introduction h1 {
+    margin-top: 35px;
+    margin-bottom: 0;
+    color: #963f32;
+    font-size: 36px;
+    font-weight: normal;
+}
+.introduction h3 {
+    margin-top: 0;
+    color: #963f32;
+    font-size: 13px;
+    font-weight: normal;
+}
+.introduction hr {
+    margin-top: 25px;
+    margin-bottom: 28px;
+    border: none;
+    border-top: 1px solid #dddddd;
+}
+.introduction p {
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.45;
+    margin: 8px 0;
+}
+.introduction p em {
+    color: #a05b51;
+}
+.product {
+    width: 980px;
+    margin: 0 auto;
+    text-align: center;
+}
+.product h1 {
+    margin-top: 40px;
+    margin-bottom: 0;
+    color: #963f32;
+    font-size: 36px;
+    font-weight: normal;
+}
+.product h3 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #963f32;
+    font-size: 13px;
+    font-weight: normal;
+}
+.product img {
+    width: 980px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+.original {
+    width: 980px;
+    margin: 0 auto;
+    text-align: center;
+}
+.original h1 {
+    margin-top: 30px;
+    margin-bottom: 0;
+    color: #963f32;
+    font-size: 36px;
+    font-weight: normal;
+}
+.original h3 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #963f32;
+    font-size: 13px;
+    font-weight: normal;
+}
+.original img {
+    width: 980px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+.footer {
+    width: 980px;
+    margin: 0 auto;
+    background-color: #555555;
+    text-align: center;
+    padding: 15px 0;
+}
+.footer p {
+    margin: 0;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
