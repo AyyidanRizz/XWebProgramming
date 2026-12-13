@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouse Trigger</title>
+    <style>
+        div{
+            width: 250px;
+            height: 250px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            display: inline-block;
+        }
+        .dy{
+            margin: 30px;
+            border: dashed 3px #55738f;
+        }
+        .dn{
+            background-color: rgba(201,202,250,0.8);
+        }
+        #d1{
+            transition-property: border-radius;
+            transition-duration: 5s;
+            transition-timing-function: ease;
+            transition-delay: 1s;
+        }
+        #d1:hover{
+            border-radius: 155px;
+        }
+    </style>
+</head>
+<body>
+    <div class="dy">
+        <div class="dn"><br/>Before<br/>Trigger<br/>Original</div>
+    </div>
+    <div class="dy">
+        <div id="d1" class="dn"><br/>After<br/>Mouse<br/>Trigger</div>
+    </div>
+</body>
+</html>

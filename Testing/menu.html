@@ -1,0 +1,520 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu — Roast &amp; Ritual</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'caramel-highlight': '#B98564',
+        'light-primary': '#003629',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B4D3E',
+        'light-on-primary-container': '#E1F6EB',
+        'light-secondary': '#71594B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDDCCA',
+        'light-on-secondary-container': '#4B270D',
+        'light-tertiary': '#003C40',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#1F5358',
+        'light-on-tertiary-container': '#93C5CB',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1F1B18',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E2D8D3',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCF1ED',
+        'light-surface-container': '#F6ECE7',
+        'light-surface-container-high': '#F1E6E1',
+        'light-surface-container-highest': '#EBE0DC',
+        'light-on-surface': '#1F1B18',
+        'light-surface-variant': '#F2DFD5',
+        'light-on-surface-variant': '#51443D',
+        'light-outline': '#83746C',
+        'light-outline-variant': '#D5C3B9',
+        'light-inverse-surface': '#352F2C',
+        'light-inverse-on-surface': '#F9EFEA',
+        'light-inverse-primary': '#9ED1BD',
+        'dark-primary': '#9ED1BD',
+        'dark-on-primary': '#00382A',
+        'dark-primary-container': '#1B4D3E',
+        'dark-on-primary-container': '#8ABDA9',
+        'dark-secondary': '#DFC0AF',
+        'dark-on-secondary': '#3F2C20',
+        'dark-secondary-container': '#584235',
+        'dark-on-secondary-container': '#CDAF9E',
+        'dark-tertiary': '#9DCFD5',
+        'dark-on-tertiary': '#00363B',
+        'dark-tertiary-container': '#1F5358',
+        'dark-on-tertiary-container': '#93C5CB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#171210',
+        'dark-on-background': '#EBE0DC',
+        'dark-surface': '#171210',
+        'dark-surface-dim': '#171210',
+        'dark-surface-bright': '#3E3835',
+        'dark-surface-container-lowest': '#110D0B',
+        'dark-surface-container-low': '#1F1B18',
+        'dark-surface-container': '#231F1C',
+        'dark-surface-container-high': '#2E2926',
+        'dark-surface-container-highest': '#393431',
+        'dark-on-surface': '#EBE0DC',
+        'dark-surface-variant': '#51443D',
+        'dark-on-surface-variant': '#D5C3B9',
+        'dark-outline': '#9E8D85',
+        'dark-outline-variant': '#51443D',
+        'dark-inverse-surface': '#EBE0DC',
+        'dark-inverse-on-surface': '#352F2C',
+        'dark-inverse-primary': '#376757',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-light-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top App Shell Header -->
+    <header class="w-full border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-xl">
+        <div class="flex items-center gap-section">
+          <a href="#home" class="inline-flex items-center gap-gutter-sm text-light-primary">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">local_cafe</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Roast &amp; Ritual</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+            <a href="coffee.html" class="inline-flex items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Home</span>
+            </a>
+            <a href="menu.html" aria-current="page" class="inline-flex items-center gap-gutter-xs py-gutter-xs text-light-primary border-b-2 border-light-primary">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_cafe</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">Menu</span>
+            </a>
+            <a href="orders.html" class="inline-flex items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Orders</span>
+            </a>
+            <a href="profile.html" class="inline-flex items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Profile</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-lg">
+          <button type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant px-gutter-lg py-gutter-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" aria-label="Change pickup roastery">
+            <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">storefront</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Maple St. Roastery · 6 min</span>
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">expand_more</span>
+          </button>
+
+          <button data-component-id="button-icon-outline" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open order bag" id="bag-button" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container border border-light-outline-variant text-light-primary shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_bag</span>
+            <span id="bag-count" data-design-text-token="label-sm" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[1200px] mx-auto px-gutter-xl py-section flex flex-col gap-section">
+
+      <!-- Page Title + Search Row -->
+      <section aria-label="Menu header and search" class="grid grid-cols-12 items-end gap-gutter-xl">
+        <div class="col-span-7 flex flex-col gap-gutter-xs">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface text-balance">Menu</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Freshly pulled espresso, single-origin pour overs, and morning pastries.</p>
+        </div>
+
+        <div class="col-span-5">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" id="menu-search-form" class="flex items-center w-full rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-lg py-gutter-sm gap-gutter-sm focus-within:border-light-primary transition-colors duration-state-change ease-state-change">
+            <input id="search-input-01" type="search" aria-label="Search coffee menu" placeholder="Search drinks, single origin, pastries..." data-design-text-token="body-md" class="w-full bg-transparent border-none p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+            <button type="submit" aria-label="Submit search" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary shrink-0 hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">search</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Category Filter Pills -->
+      <section aria-label="Menu categories">
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Menu categories">
+          <!-- COMPONENT: chip-action-selected -->
+          <button data-component-id="chip-action-selected" data-component-type="chip" data-component-variant="action" data-category="all" type="button" role="tab" aria-selected="true" class="category-chip shrink-0 inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">All</span>
+          </button>
+
+          <!-- COMPONENT: chip-with-icon -->
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-category="espresso" type="button" role="tab" aria-selected="false" class="category-chip shrink-0 inline-flex items-center gap-gutter-sm rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant px-gutter-xl py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">coffee</span>
+            <span data-design-text-token="label-lg">Espresso</span>
+          </button>
+
+          <!-- COMPONENT: chip-with-icon -->
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-category="pour-over" type="button" role="tab" aria-selected="false" class="category-chip shrink-0 inline-flex items-center gap-gutter-sm rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant px-gutter-xl py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">kettle</span>
+            <span data-design-text-token="label-lg">Pour Over</span>
+          </button>
+
+          <!-- COMPONENT: chip-with-icon -->
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-category="cold-brew" type="button" role="tab" aria-selected="false" class="category-chip shrink-0 inline-flex items-center gap-gutter-sm rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant px-gutter-xl py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">ac_unit</span>
+            <span data-design-text-token="label-lg">Cold Brew</span>
+          </button>
+
+          <!-- COMPONENT: chip-with-icon -->
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-category="pastries" type="button" role="tab" aria-selected="false" class="category-chip shrink-0 inline-flex items-center gap-gutter-sm rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant px-gutter-xl py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bakery_dining</span>
+            <span data-design-text-token="label-lg">Pastries</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Espresso Bar Section -->
+      <section aria-labelledby="espresso-heading" class="menu-section flex flex-col gap-gutter-md" data-section="espresso">
+        <div class="flex items-baseline justify-between">
+          <h2 id="espresso-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Espresso bar</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">3 drinks</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-category="espresso" data-name="brown sugar cortado oat espresso" class="menu-item-card h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5TurYvvnCaJGdvpvlq7Of7GPK-H32DoWvOj8bWLEQHoDdo75XmXzLfoFbB7ya1URLvN7mcemTlLOCYVoj_QMofc8mA0VlP8DLZ5U8Wa8RM-JriICt8SEatU-9-2FKBRMEIeWiJwof-Zv47Oz5T7DoFTwup1pq9B6nQVSFlbSjq_5VUanjl0F2CnX4kosm-a67eqN_gbaoLYBhKqnGRYH_BprGseeG9aqDqTznKfQibFfpgetA-k0" alt="Iced Brown Sugar Cortado in a fluted glass" class="w-full h-44 object-cover rounded-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Brown Sugar Cortado</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">Double ristretto, oat milk, brown sugar</p>
+              </header>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums">$4.75</span>
+              <!-- COMPONENT: button-icon -->
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Add Brown Sugar Cortado to bag" class="quick-add-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-category="espresso" data-name="honey cinnamon latte espresso" class="menu-item-card h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDryslewEUadqa2PVxYwt_GB77BzbpXwarBXsG1HEwnmKNXLY7HzKdeqKXjfyxVrEkvzfSy7Kxw0Z9tZDw7aBrA3WqbJWfHvVhgIY4uuDPv3NR2q8gpKO6ChwNB6yr23brqvB_-sFNeJHSypPkP0GuFtMKW2Jm1As-Oe_ReNPAa1V86TMW6zst9HWOPLnbAlyBb8OIlMfDy6Fy0ho5fiki-7QrPFlS0VlVMwLL4NKmaU3zDuGImfi_iCXJEig" alt="Honey Cinnamon Latte in a ceramic cup" class="w-full h-44 object-cover rounded-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Honey Cinnamon Latte</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">Wildflower honey, Ceylon spice, microfoam</p>
+              </header>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums">$5.25</span>
+              <!-- COMPONENT: button-icon -->
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Add Honey Cinnamon Latte to bag" class="quick-add-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-category="espresso" data-name="classic flat white espresso microfoam" class="menu-item-card h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAjNCGzO5OQ18RuIAO_S3tv52rnziOfWsAo0l0kLqqqqlV6KGbiwWFqIjkE2ZyhxI2-SbaoKOvssAsUQ6niYJVCtuPUDGSzkp9DXkUb9hC7CsIs-JDAV5WefdUDPBbZRTt62asZKcF22K1AHf1nsxYCkXspSzuOToMKJ1ekGzXmHC82CS6pGHp_d7pxllCd4t8dOjxgYl1jInnZFHeJ9MawGievdpWiYCwojX2woNgR3sUQVzByLmrS8Is" alt="Classic Flat White with microfoam rosetta" class="w-full h-44 object-cover rounded-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Classic Flat White</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">Velvety steamed milk, 6 oz stoneware cup</p>
+              </header>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums">$4.50</span>
+              <!-- COMPONENT: button-icon -->
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Add Classic Flat White to bag" class="quick-add-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Pour Over & Cold Brew Section -->
+      <section aria-labelledby="brewed-heading" class="menu-section flex flex-col gap-gutter-md" data-section="brewed">
+        <div class="flex items-baseline justify-between">
+          <h2 id="brewed-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Pour over &amp; cold brew</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">2 drinks</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-category="pour-over" data-name="ethiopia yirgacheffe v60 pour over single origin" class="menu-item-card h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB91lR5li2EydGnhhDzcTZoVfWjZcNSr9DzmCFfuZWY7dt-ASE_Gxtdl7EiIsP7S_ILSAmYMrX_qrs5FQAFiWhqpM4h_Z6MU7y_OrWzSQu5ZOYFRYLnWYmSxCRjHLJb-DE3e7Zh9ZeiqOggYrXxVjdQBhcOVKX0wipZsmKNku0IC9S3-1_P3-msTCiYdNI_XvnV4aVptMYxsvNf7bafK8h3CxlLfW9mZJ0P4alB_2nkxGZKIMxxNcaQEJw-UXWZNUT1gQ" alt="Single-Origin V60 pour-over coffee in glass mug" class="w-full h-44 object-cover rounded-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Ethiopia Yirgacheffe V60</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">Bergamot, jasmine, toasted almond</p>
+              </header>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums">$5.50</span>
+              <!-- COMPONENT: button-icon -->
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Add Ethiopia Yirgacheffe V60 to bag" class="quick-add-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-category="cold-brew" data-name="oat cream cold brew iced" class="menu-item-card h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0QRl7wggadOd1WR-4eueKkVGRvmALgeMOE_P5hwGLwS1mF6xo1tTLvAYPbUcbN_MPW_fw8RhjF7T-_Ta3ULntG5Sqk8_hzZolH8JjcJ7zL60h1qwdJ4K0_EPBhrUGJNogp0Qg67EMbeprJdhxynTZvwns1GMbMH0k3aVJ0pADmK-0fSq1hiNu9tOoeDI1L8wVrnf-zwpeMlpRi1QQ-mkXpiw_Ft1L1MfcrrXyFdKEWyKNdBNcZQV4VsA" alt="Oat Cream Cold Brew in a clear glass" class="w-full h-44 object-cover rounded-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Oat Cream Cold Brew</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">18-hour steep, velvety oat cream</p>
+              </header>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums">$4.95</span>
+              <!-- COMPONENT: button-icon -->
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Add Oat Cream Cold Brew to bag" class="quick-add-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Morning Bakery Section -->
+      <section aria-labelledby="bakery-heading" class="menu-section flex flex-col gap-gutter-md" data-section="pastries">
+        <div class="flex items-baseline justify-between">
+          <h2 id="bakery-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Morning bakery</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">2 pastries</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-category="pastries" data-name="cardamom knot bun pastry bakery" class="menu-item-card h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCI6LD5VlSR_U8KWvebgsocA-Xmi7u9TG-EW7Qz1Yv0BjGdBY1McFUyCDSLCJDf0Ay7_9-d25MxmDXlz15E2TXTcyHnMIzEYVUmz5FvIjORV3MUObpFghzTuIuUmKCqxaDNxPiaDvFIqPQQwfyy6xEezIX3R3UlXY6xLFowFOcaAWcEFEjnEjA8ScMG-q8nkLaLwtYNipn-dH6q37ieaz-szd5UaFiQPsMW3R6pe7Vhyz5D11pAYzvNLjufO-Hj" alt="Swedish Cardamom Knot bun on ceramic plate" class="w-full h-44 object-cover rounded-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Cardamom Knot</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">Freshly baked, crushed cardamom, pearl sugar</p>
+              </header>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums">$4.25</span>
+              <!-- COMPONENT: button-icon -->
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Add Cardamom Knot to bag" class="quick-add-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-category="pastries" data-name="almond croissant pastry bakery" class="menu-item-card h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLqKQoOhUqUi0FnvvD319038j7EE6IQIQoTNcVKPfymwhtBC8Rb4fPqseo6IthRigg0KtQrCMWg5wrYR4hbF6ScJVfcGSwtpWTuxxsa0tEPsbmz_Y3rGjF0Xn47Rfzho3zjOEPTZNx_oBePQtu_Dux_MPt8GdEjeUuKcBeLBvqR12DArgFjBQtqaefhp4oKXdEPd8dY_tgstdtZLfwNG6xNT77Dch9teKlUzUgC_5Bom8SnIf1JzDIj9UG5oM6MVY8xw" alt="Flaky Almond Croissant on ceramic plate" class="w-full h-44 object-cover rounded-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Almond Croissant</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">Twice-baked frangipane, toasted almonds</p>
+              </header>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums">$4.75</span>
+              <!-- COMPONENT: button-icon -->
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Add Almond Croissant to bag" class="quick-add-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Empty Search State (hidden by default) -->
+      <div id="empty-search-state" class="hidden rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-xl text-center flex-col items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">coffee</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">No menu items match that search.</p>
+        <button id="reset-filters-btn" type="button" class="font-label text-label-lg text-light-primary underline">
+          <span data-design-text-token="label-lg">Show all items</span>
+        </button>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var activeCategory = 'all';
+      var searchQuery = '';
+      var bagCount = 2;
+
+      var chips = document.querySelectorAll('.category-chip');
+      var sections = document.querySelectorAll('.menu-section');
+      var searchInput = document.getElementById('search-input-01');
+      var searchForm = document.getElementById('menu-search-form');
+      var emptyState = document.getElementById('empty-search-state');
+      var resetBtn = document.getElementById('reset-filters-btn');
+      var bagBadge = document.getElementById('bag-count');
+      var quickAddBtns = document.querySelectorAll('.quick-add-btn');
+
+      function filterMenu() {
+        var totalVisible = 0;
+
+        sections.forEach(function (section) {
+          var sectionCards = section.querySelectorAll('.menu-item-card');
+          var sectionVisible = 0;
+          sectionCards.forEach(function (card) {
+            var cat = card.getAttribute('data-category');
+            var name = (card.getAttribute('data-name') || '').toLowerCase();
+            var matchesCategory = activeCategory === 'all' || cat === activeCategory;
+            var matchesQuery = !searchQuery || name.indexOf(searchQuery) !== -1;
+
+            if (matchesCategory && matchesQuery) {
+              card.classList.remove('hidden');
+              sectionVisible += 1;
+              totalVisible += 1;
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+
+          if (sectionVisible === 0) {
+            section.classList.add('hidden');
+          } else {
+            section.classList.remove('hidden');
+          }
+        });
+
+        if (totalVisible === 0) {
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+        } else {
+          emptyState.classList.add('hidden');
+          emptyState.classList.remove('flex');
+        }
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeCategory = chip.getAttribute('data-category');
+          chips.forEach(function (c) {
+            var isSelected = c === chip;
+            c.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              c.classList.remove('bg-light-surface-container', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant');
+              c.classList.add('bg-light-primary', 'text-light-on-primary');
+            } else {
+              c.classList.remove('bg-light-primary', 'text-light-on-primary');
+              c.classList.add('bg-light-surface-container', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant');
+            }
+          });
+          filterMenu();
+        });
+      });
+
+      searchInput.addEventListener('input', function (e) {
+        searchQuery = e.target.value.trim().toLowerCase();
+        filterMenu();
+      });
+
+      searchForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        searchQuery = searchInput.value.trim().toLowerCase();
+        filterMenu();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        activeCategory = 'all';
+        searchQuery = '';
+        searchInput.value = '';
+        chips[0].click();
+      });
+
+      quickAddBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          bagCount += 1;
+          bagBadge.textContent = String(bagCount);
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.textContent = 'check';
+            setTimeout(function () {
+              icon.textContent = 'add';
+            }, 800);
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

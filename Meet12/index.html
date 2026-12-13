@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traffic Light Countdown</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .traffic-container {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .lights {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .light {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    /* Warna saat mati / redup */
+    .light.red {
+      background-color: #fde2e4;
+    }
+
+    .light.yellow {
+      background-color: #fefae0;
+    }
+
+    .light.green {
+      background-color: #e6f4ea;
+    }
+
+    /* Warna saat aktif / menyala */
+    .light.red.active {
+      background-color: #ff0000;
+    }
+
+    .light.yellow.active {
+      background-color: #ffff00;
+    }
+
+    .light.green.active {
+      background-color: #008000;
+    }
+
+    .countdown {
+      font-size: 64px;
+      font-weight: 700;
+      color: #000000;
+      min-width: 80px;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="traffic-container">
+    <div class="lights">
+      <div id="red-light" class="light red"></div>
+      <div id="yellow-light" class="light yellow"></div>
+      <div id="green-light" class="light green"></div>
+    </div>
+    <div id="countdown" class="countdown">10</div>
+  </div>
+
+  <script>
+    const phases = [
+      { color: "red", duration: 10 },
+      { color: "yellow", duration: 3 },
+      { color: "green", duration: 8 }
+    ];
+
+    const lightElements = {
+      red: document.getElementById("red-light"),
+      yellow: document.getElementById("yellow-light"),
+      green: document.getElementById("green-light")
+    };
+
+    const countdownEl = document.getElementById("countdown");
+
+    let currentPhaseIndex = 0;
+    let timeLeft = phases[currentPhaseIndex].duration;
+
+    function render() {
+      const activeColor = phases[currentPhaseIndex].color;
+
+      Object.keys(lightElements).forEach((color) => {
+        if (color === activeColor) {
+          lightElements[color].classList.add("active");
+        } else {
+          lightElements[color].classList.remove("active");
+        }
+      });
+
+      countdownEl.textContent = timeLeft;
+    }
+
+    // Tampilkan kondisi awal (Merah = 10)
+    render();
+
+    // Update setiap 1 detik
+    setInterval(() => {
+      if (timeLeft > 1) {
+        timeLeft--;
+      } else {
+        currentPhaseIndex = (currentPhaseIndex + 1) % phases.length;
+        timeLeft = phases[currentPhaseIndex].duration;
+      }
+      render();
+    }, 1000);
+  </script>
+</body>
+</html>

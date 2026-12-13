@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplication Table</title>
+</head>
+<body>
+    <script>
+        for(let i=1;i<=9;i++){
+            let row="";
+            for(let j=1;j<=i;j++){
+                row+=`${j}x${i}=${j*i}`;
+                if(j<i){
+                    row+=" ";
+                }
+            }
+            console.log(row);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div {
+            width: 200px;
+            height: 150px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            display: inline-block;
+            box-sizing: border-box;
+        }
+        .dy {
+            margin: 30px;
+            border: dashed 3px #55738F;
+            perspective: 300px; /* Wajib pakai satuan px */
+        }
+        .dn {
+            background-color: rgba(201, 202, 250, 0.8);
+        }
+        #d1 {
+            transform: translate3d(20px, 30px, -80px); /* Gunakan translate3d untuk sumbu Z */
+        }
+        #d2 {
+            transform: scale3d(1.2, 0.8, -3) rotateX(-20deg);
+        }
+        #d3 {
+            transform: rotateX(20deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="dy">
+        <div class="dn">3D Original</div>
+    </div>
+    <div class="dy">
+        <div id="d1" class="dn">3D Translation</div>
+    </div>
+    <div class="dy">
+        <div id="d2" class="dn">3D Scaling</div>
+    </div>
+    <div class="dy">
+        <div id="d3" class="dn">3D Rotation</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculate Bank</title>
+</head>
+<body>
+    <script>
+        var moneyOfBank1=10000;
+        var moneyOfBank2=10000;
+        var moneyOfBank3=10000;
+
+        for (var i=1;i<5;i++){
+            moneyOfBank1+=moneyOfBank1*3.73/100;
+        }
+        for(var j=1;j<6;j++){
+            moneyOfBank2=+moneyOfBank2*3.25/100;
+        }
+        for(var k=1;k<7;k++){
+            moneyOfBank3+=moneyOfBank3*3/100;
+        }
+
+        if(moneyOfBank1>moneyOfBank2&&moneyOfBank1>moneyOfBank3){
+            alert("Bank1 has the highest return");
+        }else if(moneyOfBank2>moneyOfBank1&&moneyOfBank2>moneyOfBank3){
+            alert("Bank2 has the highest return");
+        }else if(moneyOfBank3>moneyOfBank1&&moneyOfBank3>moneyOfBank2){
+            alert("Bank3 has the highest return");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders — Roast &amp; Ritual</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'caramel-highlight': '#B98564',
+        'light-primary': '#003629',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B4D3E',
+        'light-on-primary-container': '#E1F6EB',
+        'light-secondary': '#71594B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDDCCA',
+        'light-on-secondary-container': '#4B270D',
+        'light-tertiary': '#003C40',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#1F5358',
+        'light-on-tertiary-container': '#93C5CB',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1F1B18',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E2D8D3',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCF1ED',
+        'light-surface-container': '#F6ECE7',
+        'light-surface-container-high': '#F1E6E1',
+        'light-surface-container-highest': '#EBE0DC',
+        'light-on-surface': '#1F1B18',
+        'light-surface-variant': '#F2DFD5',
+        'light-on-surface-variant': '#51443D',
+        'light-outline': '#83746C',
+        'light-outline-variant': '#D5C3B9',
+        'light-inverse-surface': '#352F2C',
+        'light-inverse-on-surface': '#F9EFEA',
+        'light-inverse-primary': '#9ED1BD',
+        'dark-primary': '#9ED1BD',
+        'dark-on-primary': '#00382A',
+        'dark-primary-container': '#1B4D3E',
+        'dark-on-primary-container': '#8ABDA9',
+        'dark-secondary': '#DFC0AF',
+        'dark-on-secondary': '#3F2C20',
+        'dark-secondary-container': '#584235',
+        'dark-on-secondary-container': '#CDAF9E',
+        'dark-tertiary': '#9DCFD5',
+        'dark-on-tertiary': '#00363B',
+        'dark-tertiary-container': '#1F5358',
+        'dark-on-tertiary-container': '#93C5CB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#171210',
+        'dark-on-background': '#EBE0DC',
+        'dark-surface': '#171210',
+        'dark-surface-dim': '#171210',
+        'dark-surface-bright': '#3E3835',
+        'dark-surface-container-lowest': '#110D0B',
+        'dark-surface-container-low': '#1F1B18',
+        'dark-surface-container': '#231F1C',
+        'dark-surface-container-high': '#2E2926',
+        'dark-surface-container-highest': '#393431',
+        'dark-on-surface': '#EBE0DC',
+        'dark-surface-variant': '#51443D',
+        'dark-on-surface-variant': '#D5C3B9',
+        'dark-outline': '#9E8D85',
+        'dark-outline-variant': '#51443D',
+        'dark-inverse-surface': '#EBE0DC',
+        'dark-inverse-on-surface': '#352F2C',
+        'dark-inverse-primary': '#376757',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-light-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top App Shell Header -->
+    <header class="w-full border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-xl">
+        <div class="flex items-center gap-section">
+          <a href="coffee.html" class="inline-flex items-center gap-gutter-sm text-light-primary">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">local_cafe</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Roast &amp; Ritual</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+            <a href="coffee.html" aria-current="page" class="inline-flex items-center gap-gutter-xs py-gutter-xs text-light-primary border-b-2 border-light-primary">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">Home</span>
+            </a>
+            <a href="menu.html" class="inline-flex items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_cafe</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Menu</span>
+            </a>
+            <a href="orders.html" class="inline-flex items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Orders</span>
+            </a>
+            <a href="profile.html" class="inline-flex items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Profile</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-lg">
+          <button type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant px-gutter-lg py-gutter-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" aria-label="Change pickup roastery">
+            <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">storefront</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Maple St. Roastery · 6 min</span>
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">expand_more</span>
+          </button>
+
+          <button data-component-id="button-icon-outline" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open order bag" id="bag-button" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container border border-light-outline-variant text-light-primary shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_bag</span>
+            <span id="bag-count" data-design-text-token="label-sm" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[1200px] mx-auto px-gutter-xl py-section flex flex-col gap-section">
+
+      <section aria-label="Orders header" class="flex flex-col gap-gutter-xs">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface">Orders</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Track your current pickup and reorder past favorites in one click.</p>
+      </section>
+
+      <div class="grid grid-cols-12 gap-section items-start">
+        <!-- Left Column: Active Pickup Order -->
+        <section aria-labelledby="active-order-heading" class="col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex items-baseline justify-between">
+            <h2 id="active-order-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">In progress</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">#RR-418</span>
+          </div>
+
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-light-primary text-light-on-primary p-section flex flex-col gap-gutter-lg">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Maple St. Roastery · Counter pickup</span>
+                <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-primary">Ready in 6 min</h3>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Brewing</span>
+              </span>
+            </header>
+
+            <div class="grid grid-cols-3 gap-gutter-sm" aria-label="Order progress: Brewing">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="h-1.5 rounded-full bg-light-secondary-container"></div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Received</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="h-1.5 rounded-full bg-light-secondary-container"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">Brewing</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="h-1.5 rounded-full bg-light-primary-container"></div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Ready</span>
+              </div>
+            </div>
+
+            <div class="border-t border-light-primary-container pt-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary">1× Brown Sugar Cortado</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container tabular-nums">$4.75</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary">1× Cardamom Knot</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container tabular-nums">$4.25</span>
+              </div>
+              <div class="border-t border-light-primary-container pt-gutter-sm flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary">Total paid</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary-container tabular-nums">$9.00</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Right Column: Past Orders -->
+        <section aria-labelledby="past-orders-heading" class="col-span-7 flex flex-col gap-gutter-md">
+          <div class="flex items-baseline justify-between">
+            <h2 id="past-orders-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Past orders</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">3 orders</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <!-- Past Order 1 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-lg">
+              <div class="flex items-center gap-gutter-lg min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDIhLD4FtjsRQyLACTmYF1RH229yH8Qnea2WLwFxf9kwrfzHB8hiVetb9QOd3kQ-9Tj2QDSB9g0tZKyaRsbLT2X1maxDFNhE-W_lMaC51lmUs7oouKRsZiF7doCRpM6C8-DSrk9Ybp9JSqxxl1vHyFaVDhALPOg4LgQd0RpF3Rl20LD-qTA2zQw2f99tXTb2dnQYIkBFvWjHnhlGy9J9zhctQIFwN23_zxX_nlEvbJJNXaEUwGTSYjEEHonjA" alt="Honey Cinnamon Latte" class="w-20 h-20 object-cover rounded-md shrink-0">
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <div class="flex items-center gap-gutter-md">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">#RR-392</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dec 2 · Maple St. Roastery</span>
+                  </div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Honey Cinnamon Latte &amp; Almond Croissant</h3>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums">$10.00</span>
+                </div>
+              </div>
+              <!-- COMPONENT: button-with-icon -->
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="reorder-btn shrink-0 inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">replay</span>
+                <span data-design-text-token="label-lg">Reorder</span>
+              </button>
+            </article>
+
+            <!-- Past Order 2 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-lg">
+              <div class="flex items-center gap-gutter-lg min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxYxttpZKqR3pwbLBZH2Lb_RCFMa_sHqypCFEUAH7YN95VT1N0yi17DH2obBI9q_2f_vbGOeJ0kwhxCnhE4h_jEFduRHqIG6mvY1rWNfXx8V2B1gMvF3Cj0A4dKS8hDA14Nn-VykGwEylHXBYr-VZG3ZtiGS0J92XqhvnIBqY3JcIP2n2nR9iKlvTQgpQXLrzT4zryD_UKrMx1vUNF6vbkpfRlaLAHp545dOAAe2X0jfZrm_y1JK4ynp9D5SPyxBrR0Q" alt="Ethiopia Yirgacheffe V60" class="w-20 h-20 object-cover rounded-md shrink-0">
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <div class="flex items-center gap-gutter-md">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">#RR-364</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Nov 28 · Maple St. Roastery</span>
+                  </div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Ethiopia Yirgacheffe V60</h3>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums">$5.50</span>
+                </div>
+              </div>
+              <!-- COMPONENT: button-with-icon -->
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="reorder-btn shrink-0 inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">replay</span>
+                <span data-design-text-token="label-lg">Reorder</span>
+              </button>
+            </article>
+
+            <!-- Past Order 3 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-lg">
+              <div class="flex items-center gap-gutter-lg min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlqQmrir20zJS4I98EDjSvba7GygrUyO9HokDtUdr_xQ8EZ529j7TrV88FJolGT1tyQkaRqJV7YXWPVBJgfChDdNopLCUVFp0bQy_u1VyIakRPTDUttJnYnJiHBp6MVZxWVNor3l9oW0_QLQibfQ_60Fl3zBelVAdzEXx_gLAw4VfTNfe_H77VleoVvLr2npkbiNP0QA0qbpdr0R3hfSt5ycp5v2Mc2vae9-wVbrT3grcgbFTelHHdp2I" alt="Oat Cream Cold Brew" class="w-20 h-20 object-cover rounded-md shrink-0">
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <div class="flex items-center gap-gutter-md">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">#RR-319</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Nov 21 · Maple St. Roastery</span>
+                  </div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Oat Cream Cold Brew &amp; Cardamom Knot</h3>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums">$9.20</span>
+                </div>
+              </div>
+              <!-- COMPONENT: button-with-icon -->
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="reorder-btn shrink-0 inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">replay</span>
+                <span data-design-text-token="label-lg">Reorder</span>
+              </button>
+            </article>
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var bagCount = 2;
+      var bagBadge = document.getElementById('bag-count');
+      var reorderBtns = document.querySelectorAll('.reorder-btn');
+
+      reorderBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          bagCount += 1;
+          bagBadge.textContent = String(bagCount);
+          var label = btn.querySelector('[data-design-text-token="label-lg"]');
+          if (label) {
+            var prev = label.textContent;
+            label.textContent = 'Added';
+            setTimeout(function () {
+              label.textContent = prev;
+            }, 900);
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

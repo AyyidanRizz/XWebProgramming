@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .big{
+            font-size: 28px;
+        }
+        .green{
+            color: green;
+        }
+        .ren{
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div id="content" class="big">Manipulating Element Styles</div>
+    <script>
+        var a=document.getElementById("content");
+
+        a.style.width="300px";
+        a.style.height="100px"
+        a.style.backgroundColor="green";
+
+        document.write(a.style.width);
+
+        console.log(a.classList.length);
+        console.log(a.classList.value);
+        a.classList.add("green");
+        console.log(a.classList.value);
+        a.classList.remove("big");
+        console.log(a.classList.value);
+        a.classList.toggle("big");
+        console.log(a.classList.value);
+        a.classList.replace("green","red");
+        console.log(a.classList.value);
+        
+        var result=a.classList.contains("green");
+        console.log(result);
+    </script>
+</body>
+</html>
