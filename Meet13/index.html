@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>String Concatenation Page Effect</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+
+    .box {
+      display: inline-block;
+      border: 1px solid #333;
+      padding: 16px 20px;
+      min-width: 420px;
+    }
+
+    .input-row {
+      margin-bottom: 14px;
+    }
+
+    input[type="text"] {
+      width: 175px;
+      padding: 4px 6px;
+      font-size: 15px;
+    }
+
+    button {
+      padding: 3px 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .result {
+      margin-top: 12px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="input-row">
+      <input type="text" id="firstStr" aria-label="First string" />
+      <span>+</span>
+      <input type="text" id="secondStr" aria-label="Second string" />
+    </div>
+
+    <div>
+      <button type="button" id="submitBtn">Submit</button>
+    </div>
+
+    <div class="result">
+      The result of concatenation is:<span id="resultOutput"></span>
+    </div>
+  </div>
+
+  <script>
+    const firstInput = document.getElementById("firstStr");
+    const secondInput = document.getElementById("secondStr");
+    const submitBtn = document.getElementById("submitBtn");
+    const resultOutput = document.getElementById("resultOutput");
+
+    submitBtn.addEventListener("click", function () {
+        const combined = firstInput.value + " " + secondInput.value;
+        resultOutput.textContent = combined;
+    });
+  </script>
+</body>
+</html>
